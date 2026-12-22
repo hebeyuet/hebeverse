@@ -731,7 +731,7 @@ function hvT(k,o,s){var hz=o.hz||1.2;
  return 'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate(0deg) scale('+(s*hz).toFixed(4)+')'}
 function hv(k,on){var o=O[k],st=o.el.style,s=o.s*o.m,hs=o.el.querySelector('.host');
  if(on){if(hvOn[k])return;hvOn[k]=1;st.zIndex=KH[k]?(o.z||''):900;st.transition='transform .32s cubic-bezier(.2,.9,.3,1.25)';st.transform=hvT(k,o,s);
-  hs.classList.add('hv');if(k==='show'){}else{var f=document.getElementById('hl-'+(k==='pen'?'book':k)),u=s*fs,m=f.querySelector('feMorphology'),g=f.querySelector('feGaussianBlur');m.setAttribute('radius',(2.4/u).toFixed(2));g.setAttribute('stdDeviation',(7/u).toFixed(2));var bf=st.filter;st.filter='url(#hl-'+(k==='pen'?'book':k)+') '+(bf&&bf!=='none'?bf:'')}}
+  hs.classList.add('hv');if(k==='show'){}else{var u=s*fs,r1=(1.6/u).toFixed(2),r2=(9/u).toFixed(2),bf=st.filter;st.filter='drop-shadow(0 0 '+r1+'px #7cf0ff) drop-shadow(0 0 '+r1+'px #7cf0ff) drop-shadow(0 0 '+r2+'px #7cf0ff) drop-shadow(0 0 '+r2+'px #7cf0ff) '+(bf&&bf!=='none'?bf:'')}}
  else{if(!hvOn[k])return;hvOn[k]=0;hs.classList.remove('hv');st.zIndex=o.z||'';put(k);setTimeout(function(){if(!hvOn[k])st.transition=''},340)}}
 var HR={book:['.hls',1],show:['.hls',1],phone:['.shl',0],pet:['.pt-v',0],gba:['.gbgl',0]};
 HVK.forEach(function(k){var el=O[k].el,hs=el.querySelector('.host'),rg=null,cf=HR[k];
@@ -1332,7 +1332,7 @@ function frame(t){requestAnimationFrame(frame);
   if(!(o&&intro)){var ls=document.getElementById('lscr');if(ls&&ls.firstChild)tg.push([ensure(ls),2])}
   if(!tg.length)return;
   var mv=false;
-  if(!paused){if(t-last<40)return;var dt=Math.min(100,t-last)/16.7;last=t;mv=true;for(var i=0;i<N;i++){var q=pts[i];q.y-=q.v*dt;if(q.y<-20){q.y=H+20;q.x=Math.random()*W}}}
+  if(!paused){if(t-last<90)return;var dt=Math.min(100,t-last)/16.7;last=t;mv=true;for(var i=0;i<N;i++){var q=pts[i];q.y-=q.v*dt;if(q.y<-20){q.y=H+20;q.x=Math.random()*W}}}
   tg.forEach(function(a){var c=a[0];if(mv||!c.__d||c.__dk!==dk)draw(c,t,mv,a[1],dk)});
 }
 requestAnimationFrame(frame);
